@@ -864,3 +864,4 @@ footer { background: #262c20; }
 .project-cover--video { height: auto; background: #111; }
 .project-cover--video video { width: 100%; height: auto; display: block; background: #111; }
 .project-cover.project-cover--video { aspect-ratio: auto; height: auto; min-height: 0; }
+.pcard__img--wide { aspect-ratio: 16 / 9; }
