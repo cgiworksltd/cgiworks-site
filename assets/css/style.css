@@ -722,7 +722,7 @@ body { font-weight: 400; letter-spacing: 0; }
 .hero:not(:has(.pill)) .hero__meta { margin-top: 0; }
 
 /* sections */
-.section--alt { background: var(--fg); color: var(--cream); --fg: var(--cream); --fg-dim: rgba(247,244,236,.78);
+.section--alt { background: #454d3c; color: var(--cream); --fg: var(--cream); --fg-dim: rgba(247,244,236,.78);
   --fg-mute: rgba(247,244,236,.5); --line: rgba(247,244,236,.22); --line-strong: rgba(247,244,236,.5); --bg-2: rgba(247,244,236,.06); }
 .marquee { border-color: var(--line); }
 .marquee__track span { font-family: var(--sans); font-weight: 300; }
@@ -781,3 +781,9 @@ footer { background: #262c20; }
   .pill, .cta__email { font-size: 18px; padding: 10px 32px; }
   .nav__cta, .hero__meta { display: none; }
 }
+
+/* tighter vertical rhythm */
+.section { padding: clamp(3rem, 6vw, 5.5rem) var(--pad-x); }
+.section-head { margin-bottom: clamp(1.75rem, 3.5vw, 3rem); align-items: start; }
+.cta { padding: clamp(4rem, 8vw, 6.5rem) var(--pad-x); }
+.services .service { padding: clamp(1.5rem, 3vw, 2.25rem) clamp(1.25rem, 2.5vw, 2rem); }
