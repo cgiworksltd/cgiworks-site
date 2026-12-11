@@ -865,3 +865,27 @@ footer { background: #262c20; }
 .project-cover--video video { width: 100%; height: auto; display: block; background: #111; }
 .project-cover.project-cover--video { aspect-ratio: auto; height: auto; min-height: 0; }
 .pcard__img--wide { aspect-ratio: 16 / 9; }
+
+/* ---------- polish pass (unslop) ---------- */
+/* labels: sentence case, normal tracking, readable size */
+.eyebrow, .hero__scroll, .section-head__num, .work-row__link, .work-row__num, .footer h4,
+.project-meta__label, .project-narrative__eyebrow, .project-nav__label, .contact-info dt,
+.field label, .btn-submit, .pfilter legend, .pano-section .pano-hint, .pintro__label {
+  text-transform: none; letter-spacing: .02em;
+}
+.eyebrow, .section-head__num, .footer h4, .project-meta__label, .project-narrative__eyebrow,
+.project-nav__label, .contact-info dt, .field label, .pfilter legend, .work-row__link,
+.work-row__num, .pano-section .pano-hint { font-size: 14px; }
+.btn-submit { font-size: 15px; }
+.hero__scroll { font-size: 14px; }
+.hero__scroll::after { animation: none; }
+.footer h4 { color: var(--fg-dim); }
+/* hero: one clear primary action */
+.hero .pill { background: var(--cream); color: #2f3528; border-color: var(--cream); }
+.hero .pill:hover { background: transparent; color: var(--cream); }
+/* body copy that was too small or faint */
+.service p { font-size: 16px; color: rgba(69,77,60,.88); }
+.section-head p, .section-head .text-block p { font-size: 16px; line-height: 1.6; }
+.footer__brand p, .footer li, .footer a, .footer__bottom { font-size: 14px; }
+.footer__bottom span { opacity: .75; }
+.client { font-size: 17px; }
