@@ -836,3 +836,7 @@ footer { background: #262c20; }
   .pgrid { grid-template-columns: 1fr; }
   .pintro { padding-top: 7rem; }
 }
+
+/* projects grid: all cards the same large size (two per row) */
+.pcard, .pcard--big, .pgrid.is-filtered .pcard--big { grid-column: span 3; }
+@media (max-width: 900px) { .pcard, .pcard--big, .pgrid.is-filtered .pcard--big { grid-column: span 6; } }
