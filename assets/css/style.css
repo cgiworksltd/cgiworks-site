@@ -857,3 +857,10 @@ footer { background: #262c20; }
 @media (max-width: 820px) { .project-gallery .trio { grid-template-columns: 1fr; } .project-gallery .trio img { aspect-ratio: auto; } }
 
 .project-gallery .pair--portrait img { aspect-ratio: 3 / 4; object-fit: cover; }
+
+/* animation */
+.pcard__img video { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s var(--ease); }
+.pcard:hover .pcard__img video { transform: scale(1.04); }
+.project-cover--video { height: auto; background: #111; }
+.project-cover--video video { width: 100%; height: auto; display: block; background: #111; }
+.project-cover.project-cover--video { aspect-ratio: auto; height: auto; min-height: 0; }
