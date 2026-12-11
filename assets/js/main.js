@@ -54,4 +54,53 @@
       }, 3200);
     });
   }
+
+  // --- Boundary-style additions ---
+  // nav colour: cream over full-bleed imagery, olive on light sections
+  if (nav) {
+    const media = '.hero, .slider, .cta, footer, .project-cover';
+    const check = () => {
+      const el = document.elementsFromPoint(window.innerWidth / 2, 12).find(e => !nav.contains(e));
+      nav.classList.toggle('over-media', !!(el && el.closest(media)));
+    };
+    check();
+    window.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check);
+  }
+
+  // fixed Contact tab + back-to-top
+  if (!/contact\.html$/.test(location.pathname)) {
+    const base = location.pathname.includes('/projects/') ? '../' : '';
+    const tab = document.createElement('a');
+    tab.className = 'ctab'; tab.href = base + 'contact.html'; tab.textContent = 'Contact';
+    document.body.appendChild(tab);
+  }
+  const up = document.createElement('button');
+  up.className = 'totop'; up.setAttribute('aria-label', 'Back to top'); up.innerHTML = '&uarr;';
+  up.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  document.body.appendChild(up);
+  window.addEventListener('scroll', () => up.classList.toggle('show', window.scrollY > window.innerHeight * 0.6), { passive: true });
+
+  // full-bleed project slider
+  document.querySelectorAll('[data-slider]').forEach(root => {
+    const slides = [...root.querySelectorAll('.slider__slide')];
+    const t = root.querySelector('[data-title]'), m = root.querySelector('[data-meta]'),
+          l = root.querySelector('[data-link]'), c = root.querySelector('[data-cur]');
+    let i = 0;
+    const go = n => {
+      slides[i].classList.remove('on');
+      i = (n + slides.length) % slides.length;
+      const s = slides[i]; s.classList.add('on');
+      t.innerHTML = s.dataset.title; m.innerHTML = s.dataset.meta; l.href = s.dataset.href; c.textContent = i + 1;
+    };
+    root.querySelector('[data-next]').addEventListener('click', () => go(i + 1));
+    root.querySelector('[data-prev]').addEventListener('click', () => go(i - 1));
+    document.addEventListener('keydown', e => {
+      const r = root.getBoundingClientRect();
+      if (r.top < innerHeight / 2 && r.bottom > innerHeight / 2) {
+        if (e.key === 'ArrowRight') go(i + 1);
+        if (e.key === 'ArrowLeft') go(i - 1);
+      }
+    });
+  });
 })();
