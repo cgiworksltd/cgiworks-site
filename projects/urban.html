@@ -8,6 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="../assets/css/style.css">
+<!-- Pannellum 360 viewer (self-hosted) -->
+<link rel="stylesheet" href="../assets/vendor/pannellum/pannellum.css">
+<script src="../assets/vendor/pannellum/pannellum.js"></script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230b0b0b'/%3E%3Ccircle cx='8' cy='8' r='3' fill='%23c8a779'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -76,10 +79,14 @@
   </div>
 </section>
 
-<section class="project-gallery">
-<img src="../assets/images/full/urban-618.jpg" alt="Urban Studies. — urban-618" loading="lazy">
-<img src="../assets/images/full/urban-619.jpg" alt="Urban Studies. — urban-619" loading="lazy">
-<img src="../assets/images/full/urban-620.jpg" alt="Urban Studies. — urban-620" loading="lazy">
+<section class="pano-section">
+  <div id="panorama" class="pano-viewer"></div>
+  <div class="pano-controls">
+    <button data-scene="one" class="is-active">View 01</button>
+    <button data-scene="two">View 02</button>
+    <button data-scene="three">View 03</button>
+  </div>
+  <p class="pano-hint">360° · Drag to look around · Scroll to zoom · Click a view to switch</p>
 </section>
 
 <nav class="project-nav">
@@ -130,6 +137,24 @@
   </div>
 </footer>
 
+<script>
+  var viewer = pannellum.viewer('panorama', {
+    default: { firstScene: 'one', autoLoad: true, sceneFadeDuration: 800, autoRotate: -2,
+      autoRotateInactivityDelay: 4000, compass: false, showControls: true, showFullscreenCtrl: true, showZoomCtrl: true },
+    scenes: {
+      one:   { type: 'equirectangular', panorama: '../assets/images/full/urban-618.jpg', title: 'Urban Studies · View 01' },
+      two:   { type: 'equirectangular', panorama: '../assets/images/full/urban-619.jpg', title: 'Urban Studies · View 02' },
+      three: { type: 'equirectangular', panorama: '../assets/images/full/urban-620.jpg', title: 'Urban Studies · View 03' }
+    }
+  });
+  document.querySelectorAll('.pano-controls button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.pano-controls button').forEach(function (b) { b.classList.remove('is-active'); });
+      btn.classList.add('is-active');
+      viewer.loadScene(btn.dataset.scene);
+    });
+  });
+</script>
 <script src="../assets/js/main.js"></script>
 </body>
 </html>
