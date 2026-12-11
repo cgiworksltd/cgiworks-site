@@ -103,4 +103,34 @@
       }
     });
   });
+
+  // projects page: filter panel
+  const pgrid = document.getElementById('pgrid');
+  if (pgrid) {
+    const toggle = document.querySelector('.pfilter__toggle'),
+          panel = document.querySelector('.pfilter__panel'),
+          clear = document.querySelector('.pfilter__clear'),
+          empty = document.querySelector('.pgrid__empty'),
+          boxes = [...document.querySelectorAll('.pfilter input')],
+          cards = [...pgrid.querySelectorAll('.pcard')];
+    const apply = () => {
+      const sel = k => boxes.filter(b => b.dataset.filter === k && b.checked).map(b => b.value);
+      const sec = sel('sector'), typ = sel('type'), on = sec.length || typ.length;
+      let shown = 0;
+      cards.forEach(c => {
+        const ok = (!sec.length || sec.includes(c.dataset.sector)) && (!typ.length || typ.includes(c.dataset.type));
+        c.hidden = !ok; if (ok) shown++;
+      });
+      pgrid.classList.toggle('is-filtered', !!on);
+      clear.hidden = !on; empty.hidden = shown > 0;
+    };
+    toggle.addEventListener('click', () => {
+      const open = panel.hidden;
+      panel.hidden = !open;
+      toggle.setAttribute('aria-expanded', open);
+      toggle.querySelector('[data-label]').textContent = open ? 'Hide Filter' : 'Show Filter';
+    });
+    boxes.forEach(b => b.addEventListener('change', apply));
+    clear.addEventListener('click', () => { boxes.forEach(b => b.checked = false); apply(); });
+  }
 })();

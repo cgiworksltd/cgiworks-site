@@ -84,175 +84,91 @@
   <a href="contact.html">Contact</a>
 </div>
 
-<header style="padding: 9rem var(--pad-x) 3rem;">
-  <span class="eyebrow">(01) — Index of Work</span>
-  <h1 class="display" style="font-size: clamp(3rem, 9vw, 9rem); line-height: 0.95; margin-top: 1.2rem; letter-spacing: -0.03em;">
-    Projects, <span class="italic">2025 — 26.</span>
-  </h1>
-  <p class="lead" style="margin-top: 2rem; max-width: 56ch;">
-    A curated cross-section of recent work — heritage façades, hospitality
-    interiors, residential schemes, workplace amenity and product
-    visualisation. Each image tells the story of something yet to be built.
-  </p>
+<header class="pintro">
+  <span class="pintro__label">Projects</span>
+  <p class="pintro__text">A curated cross-section of recent work — heritage façades, hospitality interiors, residential schemes, workplace amenity and product visualisation.</p>
+  <p class="pintro__text">Each image tells the story of something yet to be built.</p>
+  <div class="pintro__actions">
+    <a href="contact.html" class="pill pill--dark">Discuss your project</a>
+    <a href="#work" class="ulink">Jump to projects</a>
+  </div>
 </header>
 
-<section style="padding: 1rem var(--pad-x) 6rem;">
-
-  <!-- CONTOUR PENTHOUSE -->
-  <div class="grid reveal" style="margin-bottom: clamp(0.5rem, 1vw, 1.2rem);">
-    <a class="span-12" href="projects/contour-penthouse.html" data-label="Contour Penthouse — Interior / London">
-      <img src="assets/images/full/example-house-01.jpg" alt="Contour Penthouse" loading="lazy">
+<section class="pwork" id="work">
+  <h1 class="pwork__title">Projects</h1>
+  <div class="pfilter">
+    <button type="button" class="pfilter__toggle" aria-expanded="false"><span class="pfilter__icon" aria-hidden="true"></span><span data-label>Show Filter</span></button>
+    <button type="button" class="pfilter__clear" hidden>Clear filters</button>
+    <div class="pfilter__panel" hidden>
+      <fieldset><legend>Sector</legend><label><input type="checkbox" data-filter="sector" value="Architecture"> Architecture</label><label><input type="checkbox" data-filter="sector" value="Commercial"> Commercial</label><label><input type="checkbox" data-filter="sector" value="Heritage"> Heritage</label><label><input type="checkbox" data-filter="sector" value="Hospitality"> Hospitality</label><label><input type="checkbox" data-filter="sector" value="Master-planning"> Master-planning</label><label><input type="checkbox" data-filter="sector" value="Product"> Product</label><label><input type="checkbox" data-filter="sector" value="Residential"> Residential</label></fieldset>
+      <fieldset><legend>Type</legend><label><input type="checkbox" data-filter="type" value="Exterior"> Exterior</label><label><input type="checkbox" data-filter="type" value="Interior"> Interior</label></fieldset>
+    </div>
+  </div>
+  <div class="pgrid" id="pgrid">
+    <a class="pcard pcard--big" href="projects/contour-penthouse.html" data-sector="Residential" data-type="Interior">
+      <div class="pcard__img"><img src="assets/images/full/example-house-01.jpg" alt="Contour Penthouse" loading="eager"></div>
+      <h3 class="pcard__title">Contour Penthouse</h3>
+      <p class="pcard__meta">London · 2026</p>
+    </a>
+    <a class="pcard pcard--big" href="projects/trinity-island.html" data-sector="Residential" data-type="Interior">
+      <div class="pcard__img"><img src="assets/images/full/trinity-island-living-01.jpg" alt="Trinity Island" loading="eager"></div>
+      <h3 class="pcard__title">Trinity Island</h3>
+      <p class="pcard__meta">Manchester · Renaker</p>
+    </a>
+    <a class="pcard pcard--big" href="projects/tootal.html" data-sector="Heritage" data-type="Exterior">
+      <div class="pcard__img"><img src="assets/images/full/tootal-01.jpg" alt="Tootal Buildings" loading="lazy"></div>
+      <h3 class="pcard__title">Tootal Buildings</h3>
+      <p class="pcard__meta">Manchester</p>
+    </a>
+    <a class="pcard pcard--big" href="projects/aberdeen.html" data-sector="Residential" data-type="Interior">
+      <div class="pcard__img"><img src="assets/images/full/aberdeen-bedroom-wide.jpg" alt="Aberdeen Residence" loading="lazy"></div>
+      <h3 class="pcard__title">Aberdeen Residence</h3>
+      <p class="pcard__meta">Aberdeen, Scotland</p>
+    </a>
+    <a class="pcard" href="projects/cardiff.html" data-sector="Residential" data-type="Exterior">
+      <div class="pcard__img"><img src="assets/images/thumb/cardiff-01.jpg" alt="Cardiff Crescent" loading="lazy"></div>
+      <h3 class="pcard__title">Cardiff Crescent</h3>
+      <p class="pcard__meta">Cardiff, Wales</p>
+    </a>
+    <a class="pcard" href="projects/dear-sailor.html" data-sector="Hospitality" data-type="Interior">
+      <div class="pcard__img"><img src="assets/images/thumb/dear-sailor-01.jpg" alt="Dear Sailor" loading="lazy"></div>
+      <h3 class="pcard__title">Dear Sailor</h3>
+      <p class="pcard__meta">London</p>
+    </a>
+    <a class="pcard" href="projects/workplace.html" data-sector="Commercial" data-type="Interior">
+      <div class="pcard__img"><img src="assets/images/thumb/reception-final.jpg" alt="The Workplace Suite" loading="lazy"></div>
+      <h3 class="pcard__title">The Workplace Suite</h3>
+      <p class="pcard__meta">United Kingdom</p>
+    </a>
+    <a class="pcard" href="projects/minto.html" data-sector="Residential" data-type="Exterior">
+      <div class="pcard__img"><img src="assets/images/thumb/minto-01.jpg" alt="Minto Crescent" loading="lazy"></div>
+      <h3 class="pcard__title">Minto Crescent</h3>
+      <p class="pcard__meta">United Kingdom</p>
+    </a>
+    <a class="pcard" href="projects/blackhall.html" data-sector="Architecture" data-type="Exterior">
+      <div class="pcard__img"><img src="assets/images/thumb/blackhall-01.jpg" alt="Blackhall" loading="lazy"></div>
+      <h3 class="pcard__title">Blackhall</h3>
+      <p class="pcard__meta">United Kingdom</p>
+    </a>
+    <a class="pcard" href="projects/urban.html" data-sector="Master-planning" data-type="Exterior">
+      <div class="pcard__img"><img src="assets/images/thumb/urban-618.jpg" alt="Urban Studies" loading="lazy"></div>
+      <h3 class="pcard__title">Urban Studies</h3>
+      <p class="pcard__meta">United Kingdom</p>
+    </a>
+    <a class="pcard" href="projects/trinity.html" data-sector="Residential" data-type="Interior">
+      <div class="pcard__img"><img src="assets/images/thumb/trinity-kitchen.jpg" alt="Trinity Residence" loading="lazy"></div>
+      <h3 class="pcard__title">Trinity Residence</h3>
+      <p class="pcard__meta">London</p>
+    </a>
+    <a class="pcard" href="projects/product.html" data-sector="Product" data-type="">
+      <div class="pcard__img"><img src="assets/images/thumb/flooring-herringbone-norfolk.jpg" alt="Product &amp; Lifestyle" loading="lazy"></div>
+      <h3 class="pcard__title">Product &amp; Lifestyle</h3>
+      <p class="pcard__meta">Studio</p>
     </a>
   </div>
-
-  <!-- TRINITY ISLAND — Renaker high-end residential, Manchester -->
-  <div id="trinity-island" class="grid reveal" style="margin-bottom: clamp(0.5rem, 1vw, 1.2rem);">
-    <a class="span-12" href="projects/trinity-island.html" data-label="Trinity Island — Renaker / Manchester">
-      <img src="assets/images/full/trinity-island-living-01.jpg" alt="Trinity Island Living Room" loading="lazy">
-    </a>
-  </div>
-
-  <div class="grid reveal" style="margin-bottom: clamp(0.5rem, 1vw, 1.2rem);">
-    <a class="span-6" href="projects/trinity-island.html" data-label="Trinity Island — Living View 02">
-      <img src="assets/images/thumb/trinity-island-living-02.jpg" alt="Trinity Island Living 02" loading="lazy">
-    </a>
-    <a class="span-6" href="projects/trinity-island.html" data-label="Trinity Island — Living View 03">
-      <img src="assets/images/thumb/trinity-island-living-03.jpg" alt="Trinity Island Living 03" loading="lazy">
-    </a>
-  </div>
-
-  <div class="grid reveal" style="margin-bottom: clamp(0.5rem, 1vw, 1.2rem);">
-    <a class="span-12" href="projects/trinity-island.html" data-label="Trinity Island — Living, Night">
-      <img src="assets/images/full/trinity-island-living-night.jpg" alt="Trinity Island Living Night" loading="lazy">
-    </a>
-  </div>
-
-  <div class="grid reveal" style="margin-bottom: clamp(0.5rem, 1vw, 1.2rem);">
-    <a class="span-7" href="projects/trinity-island.html" data-label="Trinity Island — Principal Bedroom">
-      <img src="assets/images/thumb/trinity-island-bedroom.jpg" alt="Trinity Island Bedroom" loading="lazy">
-    </a>
-    <a class="span-5" href="projects/trinity-island.html" data-label="Trinity Island — Bathroom 01">
-      <img src="assets/images/thumb/trinity-island-bathroom-01.jpg" alt="Trinity Island Bathroom 01" loading="lazy">
-    </a>
-  </div>
-
-  <div class="grid reveal" style="margin-bottom: clamp(0.5rem, 1vw, 1.2rem);">
-    <a class="span-12" href="projects/trinity-island.html" data-label="Trinity Island — Bathroom 02">
-      <img src="assets/images/full/trinity-island-bathroom-02.jpg" alt="Trinity Island Bathroom 02" loading="lazy">
-    </a>
-  </div>
-
-  <!-- TOOTAL — Hero -->
-  <div class="grid reveal" style="margin-bottom: clamp(0.5rem, 1vw, 1.2rem);">
-    <a class="span-12" href="projects/tootal.html" data-label="Tootal Buildings — Heritage / Manchester">
-      <img src="assets/images/full/tootal-01.jpg" alt="Tootal Buildings" loading="lazy">
-    </a>
-  </div>
-
-  <!-- ABERDEEN — Luxury residential -->
-  <div class="grid reveal" style="margin-bottom: clamp(0.5rem, 1vw, 1.2rem);">
-    <a class="span-7" href="projects/aberdeen.html" data-label="Aberdeen Residence — Bedroom">
-      <img src="assets/images/thumb/aberdeen-bedroom-wide.jpg" alt="Aberdeen Bedroom" loading="lazy">
-    </a>
-    <a class="span-5" href="projects/aberdeen.html" data-label="Aberdeen Residence — Bathroom">
-      <img src="assets/images/thumb/aberdeen-bathroom.jpg" alt="Aberdeen Bathroom" loading="lazy">
-    </a>
-  </div>
-
-  <div class="grid reveal" style="margin-bottom: clamp(0.5rem, 1vw, 1.2rem);">
-    <a class="span-12" href="projects/aberdeen.html" data-label="Aberdeen Residence — Living">
-      <img src="assets/images/full/aberdeen-living-wide.jpg" alt="Aberdeen Living" loading="lazy">
-    </a>
-  </div>
-
-  <!-- CARDIFF -->
-  <div class="grid reveal" style="margin-bottom: clamp(0.5rem, 1vw, 1.2rem);">
-    <a class="span-6" href="projects/cardiff.html" data-label="Cardiff Crescent — View 01">
-      <img src="assets/images/thumb/cardiff-01.jpg" alt="Cardiff 01" loading="lazy">
-    </a>
-    <a class="span-6" href="projects/cardiff.html" data-label="Cardiff Crescent — Variation">
-      <img src="assets/images/thumb/cardiff-03.jpg" alt="Cardiff 03" loading="lazy">
-    </a>
-  </div>
-
-  <div class="grid reveal" style="margin-bottom: clamp(0.5rem, 1vw, 1.2rem);">
-    <a class="span-6" href="projects/dear-sailor.html" data-label="Dear Sailor — Hospitality">
-      <img src="assets/images/thumb/dear-sailor-01.jpg" alt="Dear Sailor" loading="lazy">
-    </a>
-    <a class="span-6" href="projects/dear-sailor.html" data-label="Dear Sailor — Second View">
-      <img src="assets/images/thumb/dear-sailor-02.jpg" alt="Dear Sailor Two" loading="lazy">
-    </a>
-  </div>
-
-  <div class="grid reveal" style="margin-bottom: clamp(0.5rem, 1vw, 1.2rem);">
-    <a class="span-5" href="projects/minto.html" data-label="Minto Crescent — View 01">
-      <img src="assets/images/thumb/minto-01.jpg" alt="Minto Crescent" loading="lazy">
-    </a>
-    <a class="span-7" href="projects/blackhall.html" data-label="Blackhall — Final Render">
-      <img src="assets/images/thumb/blackhall-01.jpg" alt="Blackhall" loading="lazy">
-    </a>
-  </div>
-
-  <div class="grid reveal" style="margin-bottom: clamp(0.5rem, 1vw, 1.2rem);">
-    <a class="span-12" href="projects/workplace.html" data-label="The Workplace Suite — Reception">
-      <img src="assets/images/full/reception-final.jpg" alt="Workplace Reception" loading="lazy">
-    </a>
-  </div>
-
-  <div class="grid reveal" style="margin-bottom: clamp(0.5rem, 1vw, 1.2rem);">
-    <a class="span-4" href="projects/workplace.html" data-label="Workplace — Gym">
-      <img src="assets/images/thumb/amenity-gym.jpg" alt="Gym" loading="lazy">
-    </a>
-    <a class="span-4" href="projects/workplace.html" data-label="Workplace — Change Rooms">
-      <img src="assets/images/thumb/amenity-changeroom.jpg" alt="Change Room" loading="lazy">
-    </a>
-    <a class="span-4" href="projects/workplace.html" data-label="Workplace — Open-plan Office">
-      <img src="assets/images/thumb/office-openspace.jpg" alt="Open Plan" loading="lazy">
-    </a>
-  </div>
-
-  <div class="grid reveal" style="margin-bottom: clamp(0.5rem, 1vw, 1.2rem);">
-    <a class="span-6" href="projects/tootal.html" data-label="Tootal — Detail View 02">
-      <img src="assets/images/thumb/tootal-03.jpg" alt="Tootal 03" loading="lazy">
-    </a>
-    <a class="span-6" href="projects/tootal.html" data-label="Tootal — Detail View 04">
-      <img src="assets/images/thumb/tootal-04.jpg" alt="Tootal 04" loading="lazy">
-    </a>
-  </div>
-
-  <div class="grid reveal" style="margin-bottom: clamp(0.5rem, 1vw, 1.2rem);">
-    <a class="span-12" href="projects/product.html" data-label="Product Collection — Premium Floor Finishes">
-      <img src="assets/images/full/flooring-herringbone-norfolk.jpg" alt="Flooring herringbone" loading="lazy">
-    </a>
-  </div>
-
-  <div class="grid reveal" style="margin-bottom: clamp(0.5rem, 1vw, 1.2rem);">
-    <a class="span-4" href="projects/product.html" data-label="Product — Chevron Warm Conker">
-      <img src="assets/images/thumb/flooring-chevron-conker.jpg" alt="Flooring chevron" loading="lazy">
-    </a>
-    <a class="span-4" href="projects/product.html" data-label="Product — Chelsea Oak Plank">
-      <img src="assets/images/thumb/flooring-chelsea-oak.jpg" alt="Flooring chelsea oak" loading="lazy">
-    </a>
-    <a class="span-4" href="projects/product.html" data-label="Product — Shaker Georgian Oak">
-      <img src="assets/images/thumb/flooring-shaker-georgian.jpg" alt="Flooring shaker" loading="lazy">
-    </a>
-  </div>
-
-  <div class="grid reveal">
-    <a class="span-4" href="projects/pavilion.html" data-label="Pavilion — View 01">
-      <img src="assets/images/thumb/urban-618.jpg" alt="Pavilion 01" loading="lazy">
-    </a>
-    <a class="span-4" href="projects/pavilion.html" data-label="Pavilion — View 02">
-      <img src="assets/images/thumb/urban-619.jpg" alt="Pavilion 02" loading="lazy">
-    </a>
-    <a class="span-4" href="projects/pavilion.html" data-label="Pavilion — View 03">
-      <img src="assets/images/thumb/urban-620.jpg" alt="Pavilion 03" loading="lazy">
-    </a>
-  </div>
-
+  <p class="pgrid__empty" hidden>No projects match those filters.</p>
 </section>
 
-<!-- CTA -->
 <section class="cta">
   <div class="cta__eyebrow eyebrow">Start a project</div>
   <h2 class="cta__title">Have a brief?<br>We’d love to <span class="italic">see it.</span></h2>
