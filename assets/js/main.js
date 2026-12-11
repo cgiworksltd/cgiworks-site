@@ -84,7 +84,7 @@
   // full-bleed project slider
   document.querySelectorAll('[data-slider]').forEach(root => {
     const slides = [...root.querySelectorAll('.slider__slide')];
-    const t = root.querySelector('[data-title]'), m = root.querySelector('[data-meta]'),
+    const t = root.querySelector('.slider__title'), m = root.querySelector('.slider__meta'),
           l = root.querySelector('[data-link]'), c = root.querySelector('[data-cur]');
     let i = 0;
     const go = n => {
