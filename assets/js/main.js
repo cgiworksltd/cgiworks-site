@@ -34,10 +34,8 @@
     document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
   }
 
-  // Contact form: sends the brief by email via Web3Forms.
-  // Set FORM_ACCESS_KEY to the access key from https://web3forms.com (free, sent to hello@cgiworks.co.uk).
-  // Until a key is set, the form falls back to opening the visitor's email app with the brief filled in.
-  const FORM_ACCESS_KEY = '';
+  // Contact form: sends the brief straight to hello@cgiworks.co.uk via FormSubmit (no email app opens).
+  const FORM_ENDPOINT = 'https://formsubmit.co/ajax/hello@cgiworks.co.uk';
   const form = document.querySelector('form.contact-form');
   if (form) {
     const btn = form.querySelector('.btn-submit');
@@ -47,27 +45,22 @@
       e.preventDefault();
       const d = Object.fromEntries(new FormData(form).entries());
       if (d.botcheck) return;
-      const body = `Name: ${d.name}\nEmail: ${d.email}\nCompany: ${d.company || '-'}\nType of work: ${d.service}\n\n${d.message || ''}`;
-      if (!FORM_ACCESS_KEY) {
-        location.href = 'mailto:hello@cgiworks.co.uk?subject=' + encodeURIComponent('Project brief from ' + d.name) + '&body=' + encodeURIComponent(body);
-        return;
-      }
       const original = btn.textContent;
       btn.disabled = true; btn.textContent = 'Sending…'; say('');
       try {
-        const res = await fetch('https://api.web3forms.com/submit', {
+        const res = await fetch(FORM_ENDPOINT, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify({
-            access_key: FORM_ACCESS_KEY,
-            subject: 'Project brief from ' + d.name,
-            from_name: 'CGI Works website',
-            name: d.name, email: d.email, replyto: d.email,
-            company: d.company, type_of_work: d.service, message: d.message
+            _subject: 'Project brief from ' + d.name,
+            _template: 'table',
+            _captcha: 'false',
+            name: d.name, email: d.email, company: d.company || '-',
+            type_of_work: d.service, message: d.message || '-'
           })
         });
         const out = await res.json();
-        if (!res.ok || !out.success) throw new Error(out.message || 'failed');
+        if (!res.ok || String(out.success) !== 'true') throw new Error(out.message || 'failed');
         form.reset();
         say('Thank you. We have your brief and will reply by email.');
       } catch (err) {
