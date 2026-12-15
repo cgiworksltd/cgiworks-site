@@ -909,3 +909,4 @@ footer { background: #262c20; }
 
 .form-status { margin-top: 1rem; font-size: 15px; min-height: 1.5em; }
 .form-status.is-error { color: #8a3b2e; }
+.contact-form .h-captcha { margin: 1.5rem 0 1.25rem; min-height: 78px; }
