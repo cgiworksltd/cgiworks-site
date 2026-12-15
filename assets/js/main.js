@@ -34,29 +34,35 @@
     document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
   }
 
-  // Contact form: sends the brief straight to hello@cgiworks.co.uk via FormSubmit (no email app opens).
-  const FORM_ENDPOINT = 'https://formsubmit.co/ajax/hello@cgiworks.co.uk';
+  // Contact form: sends the brief by email to hello@cgiworks.co.uk without opening an email app.
+  // Preferred: paste a free Web3Forms access key below (https://web3forms.com, key is emailed to hello@cgiworks.co.uk).
+  // With no key it uses FormSubmit, which needs a one-time activation click from the first email it sends.
+  const FORM_ACCESS_KEY = '553b3731-b997-4f3c-800f-6bd4ec18d605';
   const form = document.querySelector('form.contact-form');
   if (form) {
     const btn = form.querySelector('.btn-submit');
     const status = form.querySelector('.form-status');
-    const say = (msg, err) => { if (status) { status.textContent = msg; status.classList.toggle('is-error', !!err); } };
+    const say = (html, err) => { if (status) { status.innerHTML = html; status.classList.toggle('is-error', !!err); } };
+    const fail = '<a href="mailto:hello@cgiworks.co.uk" style="text-decoration:underline">Sorry, that did not send. Please email hello@cgiworks.co.uk instead.</a>';
     form.addEventListener('submit', async e => {
       e.preventDefault();
       const d = Object.fromEntries(new FormData(form).entries());
       if (d.botcheck) return;
       const original = btn.textContent;
       btn.disabled = true; btn.textContent = 'Sending…'; say('');
+      const ctl = new AbortController();
+      const timer = setTimeout(() => ctl.abort(), 12000);
       try {
-        const res = await fetch(FORM_ENDPOINT, {
-          method: 'POST',
+        const viaKey = !!FORM_ACCESS_KEY;
+        const res = await fetch(viaKey ? 'https://api.web3forms.com/submit' : 'https://formsubmit.co/ajax/hello@cgiworks.co.uk', {
+          method: 'POST', signal: ctl.signal,
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({
-            _subject: 'Project brief from ' + d.name,
-            _template: 'table',
-            _captcha: 'false',
-            name: d.name, email: d.email, company: d.company || '-',
-            type_of_work: d.service, message: d.message || '-'
+          body: JSON.stringify(viaKey ? {
+            access_key: FORM_ACCESS_KEY, subject: 'Project brief from ' + d.name, from_name: 'CGI Works website',
+            name: d.name, email: d.email, replyto: d.email, company: d.company, type_of_work: d.service, message: d.message
+          } : {
+            _subject: 'Project brief from ' + d.name, _template: 'table', _captcha: 'false',
+            name: d.name, email: d.email, company: d.company || '-', type_of_work: d.service, message: d.message || '-'
           })
         });
         const out = await res.json();
@@ -64,8 +70,9 @@
         form.reset();
         say('Thank you. We have your brief and will reply by email.');
       } catch (err) {
-        say('Sorry, that did not send. Please email hello@cgiworks.co.uk instead.', true);
+        say(fail, true);
       } finally {
+        clearTimeout(timer);
         btn.disabled = false; btn.textContent = original;
       }
     });
