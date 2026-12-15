@@ -34,24 +34,47 @@
     document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
   }
 
-  // Form (demo) — prevent default and show a thank-you state
+  // Contact form: sends the brief by email via Web3Forms.
+  // Set FORM_ACCESS_KEY to the access key from https://web3forms.com (free, sent to hello@cgiworks.co.uk).
+  // Until a key is set, the form falls back to opening the visitor's email app with the brief filled in.
+  const FORM_ACCESS_KEY = '';
   const form = document.querySelector('form.contact-form');
   if (form) {
-    form.addEventListener('submit', e => {
+    const btn = form.querySelector('.btn-submit');
+    const status = form.querySelector('.form-status');
+    const say = (msg, err) => { if (status) { status.textContent = msg; status.classList.toggle('is-error', !!err); } };
+    form.addEventListener('submit', async e => {
       e.preventDefault();
-      const btn = form.querySelector('.btn-submit');
+      const d = Object.fromEntries(new FormData(form).entries());
+      if (d.botcheck) return;
+      const body = `Name: ${d.name}\nEmail: ${d.email}\nCompany: ${d.company || '-'}\nType of work: ${d.service}\n\n${d.message || ''}`;
+      if (!FORM_ACCESS_KEY) {
+        location.href = 'mailto:hello@cgiworks.co.uk?subject=' + encodeURIComponent('Project brief from ' + d.name) + '&body=' + encodeURIComponent(body);
+        return;
+      }
       const original = btn.textContent;
-      btn.textContent = 'Thank you — we’ll be in touch';
-      btn.style.background = 'var(--accent)';
-      btn.style.color = 'var(--bg)';
-      btn.style.borderColor = 'var(--accent)';
-      setTimeout(() => {
+      btn.disabled = true; btn.textContent = 'Sending…'; say('');
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            access_key: FORM_ACCESS_KEY,
+            subject: 'Project brief from ' + d.name,
+            from_name: 'CGI Works website',
+            name: d.name, email: d.email, replyto: d.email,
+            company: d.company, type_of_work: d.service, message: d.message
+          })
+        });
+        const out = await res.json();
+        if (!res.ok || !out.success) throw new Error(out.message || 'failed');
         form.reset();
-        btn.textContent = original;
-        btn.style.background = '';
-        btn.style.color = '';
-        btn.style.borderColor = '';
-      }, 3200);
+        say('Thank you. We have your brief and will reply by email.');
+      } catch (err) {
+        say('Sorry, that did not send. Please email hello@cgiworks.co.uk instead.', true);
+      } finally {
+        btn.disabled = false; btn.textContent = original;
+      }
     });
   }
 
