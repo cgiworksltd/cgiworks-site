@@ -378,6 +378,12 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
   transition: background .4s var(--ease);
 }
 .service:nth-child(3n) { border-right: none; }
+a.service { display: block; color: inherit; text-decoration: none; }
+a.service::after {
+  content: "→"; position: absolute; top: clamp(2rem, 4vw, 3.5rem); right: clamp(1.5rem, 3vw, 2.5rem);
+  opacity: 0; transform: translateX(-6px); transition: opacity .3s var(--ease), transform .3s var(--ease);
+}
+a.service:hover::after, a.service:focus-visible::after { opacity: 1; transform: none; }
 .service:hover { background: var(--bg-2); }
 .service__num {
   font-family: var(--serif); font-style: italic;
