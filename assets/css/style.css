@@ -889,3 +889,7 @@ footer { background: #262c20; }
 .footer__brand p, .footer li, .footer a, .footer__bottom { font-size: 14px; }
 .footer__bottom span { opacity: .75; }
 .client { font-size: 17px; }
+
+/* service panel with a looping film */
+.work-row__media--video { aspect-ratio: 16 / 9; }
+.work-row__media--video video { width: 100%; height: 100%; object-fit: cover; display: block; }
