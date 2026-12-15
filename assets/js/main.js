@@ -37,7 +37,7 @@
   // Contact form: sends the brief by email to hello@cgiworks.co.uk without opening an email app.
   // Preferred: paste a free Web3Forms access key below (https://web3forms.com, key is emailed to hello@cgiworks.co.uk).
   // With no key it uses FormSubmit, which needs a one-time activation click from the first email it sends.
-  const FORM_ACCESS_KEY = '';
+  const FORM_ACCESS_KEY = '553b3731-b997-4f3c-800f-6bd4ec18d605';
   const form = document.querySelector('form.contact-form');
   if (form) {
     const btn = form.querySelector('.btn-submit');
