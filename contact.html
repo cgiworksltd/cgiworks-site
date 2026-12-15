@@ -110,7 +110,7 @@
       <dd><a href="https://www.cgiworks.co.uk">www.cgiworks.co.uk</a></dd>
 
       <dt>Studio</dt>
-      <dd>Manchester, United Kingdom</dd>
+      <dd>Base, Greenheys Lane<br>Manchester, England<br>M15 6LR</dd>
 
       <dt>Hours</dt>
       <dd>Mon — Fri · 09:00 — 18:00 GMT</dd>
@@ -123,7 +123,7 @@
     <ul style="list-style:none; margin-top: 1rem; display:flex; gap: 1.5rem;">
       <li><a href="https://www.instagram.com/cgi_works_/" target="_blank" rel="noopener" class="work-row__link"><span>Instagram</span><span>→</span></a></li>
       <li><a href="https://www.linkedin.com/company/cgi-works/" target="_blank" rel="noopener" class="work-row__link"><span>LinkedIn</span><span>→</span></a></li>
-      <li><a href="#" class="work-row__link"><span>Behance</span><span>→</span></a></li>
+      <li><a href="https://www.behance.net/cgi-works" target="_blank" rel="noopener" class="work-row__link"><span>Behance</span><span>→</span></a></li>
     </ul>
   </aside>
 
@@ -133,19 +133,19 @@
 
     <div class="field">
       <label for="name">01 / Name</label>
-      <input id="name" type="text" placeholder="Your full name" required>
+      <input id="name" name="name" type="text" placeholder="Your full name" required>
     </div>
     <div class="field">
       <label for="email">02 / Email</label>
-      <input id="email" type="email" placeholder="you@studio.com" required>
+      <input id="email" name="email" type="email" placeholder="you@studio.com" required>
     </div>
     <div class="field">
       <label for="company">03 / Studio / Company</label>
-      <input id="company" type="text" placeholder="Where you work">
+      <input id="company" name="company" type="text" placeholder="Where you work">
     </div>
     <div class="field">
       <label for="service">04 / Type of work</label>
-      <select id="service">
+      <select id="service" name="service">
         <option>Exterior CGI</option>
         <option>Interior CGI</option>
         <option>Product &amp; Lifestyle</option>
@@ -157,9 +157,11 @@
     </div>
     <div class="field">
       <label for="message">05 / Brief</label>
-      <textarea id="message" rows="5" placeholder="A short description of your project, key dates and anything we should know."></textarea>
+      <textarea id="message" name="message" rows="5" placeholder="A short description of your project, key dates and anything we should know."></textarea>
     </div>
+    <input type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0">
     <button class="btn-submit" type="submit">Send brief →</button>
+    <p class="form-status" role="status" aria-live="polite"></p>
   </form>
 </section>
 
