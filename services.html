@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css?v=3">
+<link rel="stylesheet" href="assets/vendor/pannellum/pannellum.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230b0b0b'/%3E%3Ccircle cx='8' cy='8' r='3' fill='%23c8a779'/%3E%3C/svg%3E">
 <!-- SEO -->
 <title>Services — Exterior CGI · Interior CGI · Animation · 360° · CGI Works</title>
@@ -175,8 +176,8 @@
   <div class="split-line" style="margin: 4rem 0;"></div>
 
   <article class="work-row reveal">
-    <div class="work-row__media">
-      <img src="assets/images/full/office-openspace.jpg" alt="Virtual tours" loading="lazy">
+    <div class="work-row__media work-row__media--pano">
+      <div id="svc-pano" aria-label="360° view: Pavilion Court, Wembley. Drag to look around."></div>
     </div>
     <div class="work-row__text">
       <div class="work-row__num">05 / Service</div>
@@ -296,6 +297,21 @@
   </div>
 </footer>
 
+<script src="assets/vendor/pannellum/pannellum.js"></script>
+<script>
+(function () {
+  var el = document.getElementById('svc-pano');
+  if (!el || !window.pannellum) return;
+  var small = window.matchMedia('(max-width: 820px)').matches;
+  pannellum.viewer('svc-pano', {
+    type: 'equirectangular',
+    panorama: 'assets/images/full/urban-619.jpg',
+    autoLoad: true, autoRotate: -2, autoRotateInactivityDelay: 3000,
+    showControls: false, mouseZoom: false, draggable: !small,
+    hfov: 100, minHfov: 70, maxHfov: 110, pitch: -4, yaw: -20
+  });
+})();
+</script>
 <script src="assets/js/main.js"></script>
 </body>
 </html>
