@@ -48,6 +48,8 @@
       e.preventDefault();
       const d = Object.fromEntries(new FormData(form).entries());
       if (d.botcheck) return;
+      const captcha = d['h-captcha-response'];
+      if (!captcha) { say('Please tick the box to confirm you are human.', true); return; }
       const original = btn.textContent;
       btn.disabled = true; btn.textContent = 'Sending…'; say('');
       const ctl = new AbortController();
@@ -59,7 +61,8 @@
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify(viaKey ? {
             access_key: FORM_ACCESS_KEY, subject: 'Project brief from ' + d.name, from_name: 'CGI Works website',
-            name: d.name, email: d.email, replyto: d.email, company: d.company, type_of_work: d.service, message: d.message
+            name: d.name, email: d.email, replyto: d.email, company: d.company, type_of_work: d.service, message: d.message,
+            'h-captcha-response': captcha
           } : {
             _subject: 'Project brief from ' + d.name, _template: 'table', _captcha: 'false',
             name: d.name, email: d.email, company: d.company || '-', type_of_work: d.service, message: d.message || '-'
