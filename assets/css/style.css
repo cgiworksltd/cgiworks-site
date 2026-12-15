@@ -313,7 +313,9 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
   font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase;
   padding-bottom: 0.4rem;
   border-bottom: 1px solid var(--line-strong);
+  color: inherit; text-decoration: none; transition: border-color .2s var(--ease);
 }
+.work-row__link:hover { border-bottom-color: currentColor; }
 .work-row__link span:last-child { transition: transform .3s var(--ease); }
 .work-row:hover .work-row__link span:last-child { transform: translateX(6px); }
 
